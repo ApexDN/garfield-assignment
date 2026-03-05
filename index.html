@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+<title>Garfield Characters</title>
+
+<style>
+body{
+    text-align:center;
+    font-family: Arial;
+}
+
+select{
+    padding:10px;
+    font-size:16px;
+}
+
+img{
+    margin-top:20px;
+    width:300px;
+}
+</style>
+
+</head>
+
+<body>
+
+<h2>Select a Character</h2>
+
+<select id="characterSelect"></select>
+
+<br>
+
+<img id="characterImage">
+
+<script>
+
+const characters = ["Garfield","Odie","Nermal","Pooky","Jon"];
+
+let selectBox = document.getElementById("characterSelect");
+let image = document.getElementById("characterImage");
+
+characters.forEach(function(name){
+
+    let option = document.createElement("option");
+    option.value = name;
+    option.text = name;
+
+    selectBox.appendChild(option);
+
+});
+
+selectBox.addEventListener("change", function(){
+
+    let selected = selectBox.value;
+
+    image.src = "images/" + selected + ".jpg";
+
+});
+
+</script>
+
+</body>
+</html>
